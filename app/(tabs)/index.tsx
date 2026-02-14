@@ -2,6 +2,7 @@ import React from "react"
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native"
 import {SafeAreaView} from 'react-native-safe-area-context'
 import {useCameraPermissions} from 'expo-camera'
+import { Link } from "expo-router"
 
 const Index = () => {
     const [permission, requestPermission] = useCameraPermissions()
@@ -12,10 +13,13 @@ const Index = () => {
             <View style={{gap:20}}>
                 <TouchableOpacity onPress={requestPermission}>
                     <Text style={styles.button}>Permitir acesso</Text>
-                </TouchableOpacity>   
-                <TouchableOpacity disabled={!isPermissionGranted}>
-                    <Text style={[styles.button, {opacity: isPermissionGranted ? 1 : 0.5 }]}>Código de verificação</Text>
-                </TouchableOpacity>            
+                </TouchableOpacity>
+
+                <Link href={"/scanner"} asChild>
+                    <TouchableOpacity disabled={!isPermissionGranted}>
+                        <Text style={[styles.button, {opacity: isPermissionGranted ? 1 : 0.5 }]}>Código de verificação</Text>
+                    </TouchableOpacity>                
+                </Link>
             </View>
         </SafeAreaView>
     )
