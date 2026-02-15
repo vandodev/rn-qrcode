@@ -11,9 +11,12 @@ const Index = () => {
         <SafeAreaView style={styles.conteiner}>
             <Text style={styles.title}>Qr code scanner</Text>
             <View style={{gap:20}}>
+            
+            {!isPermissionGranted && (
                 <TouchableOpacity onPress={requestPermission}>
                     <Text style={styles.button}>Permitir acesso</Text>
                 </TouchableOpacity>
+            )}
 
                 <Link href={"/scanner"} asChild>
                     <TouchableOpacity disabled={!isPermissionGranted}>
