@@ -4,6 +4,8 @@ import {View, Text, StyleSheet, Linking, AppState} from 'react-native'
 import {Camera, CameraView} from 'expo-camera'
 import {SafeAreaView} from 'react-native-safe-area-context'
 
+import Overlay from './Overlay'
+
 const Index = () =>{
     const qrlock = useRef(false)
     const appState = useRef(AppState.currentState)
@@ -38,6 +40,7 @@ const Index = () =>{
                         }, 500)
                     }
             }}/>
+            <Overlay/>
         </SafeAreaView>
     )
 }
